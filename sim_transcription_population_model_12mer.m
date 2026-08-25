@@ -173,7 +173,7 @@ for i = 1:num_experiments
         C_UTP_total_init(3), C_CTP_total_init(3), C_GTP_total_init(3), ...
         C_Mg_total_init(3), C_H_total_init(3), tspan, F_interp);
 
-    % Extract model predictions for RNA and aborts
+    % Extract model predictions for runoff RNA and aborts
     RNA_model_12 = C_model_12(:, 16) + C_model_12(:, 15);
     abt_model_12 = C_model_12(:, 17);
 
@@ -213,11 +213,11 @@ for i = 1:num_experiments
 
     fprintf('Overall J1 nAAD = %.2f %%\n', nAAD_J1);
 
-    % Combined RNA and abort comparison
+    % Combined runoff RNA and abort comparison
     subplot(1, num_experiments, i)
     hold on;
 
-    % Plot experimental RNA
+    % Plot experimental runoff RNA
     plot(exp_data(i).t_RNA12, exp_data(i).RNA12, ...
         's', 'MarkerSize', 8, 'MarkerFaceColor', 'none', 'MarkerEdgeColor', '[0 0.25 0.90]', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Runoff RNA (Mg: 20 mM, NTP: 4 mM each)');
@@ -230,7 +230,7 @@ for i = 1:num_experiments
         's', 'MarkerSize', 8, 'MarkerFaceColor', 'none', 'MarkerEdgeColor', '[0.00 0.50 0.00]', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Runoff RNA (Mg: 30 mM, NTP: 6 mM each)');
     
-    % Plot model RNA
+    % Plot model runoff RNA
     plot(t_model_12, RNA_model_12, ...
         '-', 'LineWidth', 2.7, 'Color', '[0 0.25 0.90]', 'HandleVisibility', 'off');
 
@@ -239,7 +239,6 @@ for i = 1:num_experiments
 
     plot(t_model_12_30, RNA_model_12_30, ...
         '-', 'LineWidth', 2.7, 'Color', '[0.00 0.50 0.00]', 'HandleVisibility', 'off');    
-
     
     % Plot experimental aborts
     plot(exp_data(i).t_abt12, exp_data(i).abt12, ...
