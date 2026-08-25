@@ -230,7 +230,7 @@ for i = 1:num_experiments
         's', 'MarkerSize', 8, 'MarkerFaceColor', 'none', 'MarkerEdgeColor', '[0.00 0.50 0.00]', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Runoff RNA (Mg: 30 mM, NTP: 6 mM each)');
     
-    % Plot model RNA: solid orange line
+    % Plot model RNA
     plot(t_model_12, RNA_model_12, ...
         '-', 'LineWidth', 2.7, 'Color', '[0 0.25 0.90]', 'HandleVisibility', 'off');
 
@@ -254,7 +254,7 @@ for i = 1:num_experiments
         'd', 'MarkerSize', 8, 'MarkerEdgeColor', '[0.00 0.50 0.00]', 'MarkerFaceColor', 'none', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Aborts (Mg: 30 mM, NTP: 6 mM each)');   
 
-    % Plot model aborts: dashed orange line
+    % Plot model aborts
     plot(t_model_12, abt_model_12, ...
         '--', 'LineWidth', 2.7, 'Color', '[0 0.25 0.90]', 'HandleVisibility', 'off'); 
 
