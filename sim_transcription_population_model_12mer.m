@@ -156,8 +156,8 @@ best_params = [4.756 8.945 7.855 0.3601 -0.1672 7.477 2.046];
 
 figure;
 for i = 1:num_experiments
-    % Solve ODE with estimated parameters
-    tspan = linspace(0,16200/3600,100); % All unique time points
+
+    tspan = linspace(0,16200/3600,100);
     [t_model_12, C_model_12] = solve_transcription_population_model_12mer(best_params, ...
         C_T7RNAP_init(1), C_DNAP_init(1), C_ATP_total_init(1), ...
         C_UTP_total_init(1), C_CTP_total_init(1), C_GTP_total_init(1), ...
@@ -173,7 +173,7 @@ for i = 1:num_experiments
         C_UTP_total_init(3), C_CTP_total_init(3), C_GTP_total_init(3), ...
         C_Mg_total_init(3), C_H_total_init(3), tspan, F_interp);
 
-    % Extract model predictions for RNA and PPi
+    % Extract model predictions for RNA and aborts
     RNA_model_12 = C_model_12(:, 16) + C_model_12(:, 15);
     abt_model_12 = C_model_12(:, 17);
 
@@ -213,11 +213,11 @@ for i = 1:num_experiments
 
     fprintf('Overall J1 nAAD = %.2f %%\n', nAAD_J1);
 
-    % Combined RNA and PPi comparison
+    % Combined RNA and abort comparison
     subplot(1, num_experiments, i)
     hold on;
 
-    % Plot experimental RNA: blue filled diamond
+    % Plot experimental RNA
     plot(exp_data(i).t_RNA12, exp_data(i).RNA12, ...
         's', 'MarkerSize', 8, 'MarkerFaceColor', 'none', 'MarkerEdgeColor', '[0 0.25 0.90]', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Runoff RNA (Mg: 20 mM, NTP: 4 mM each)');
@@ -241,7 +241,7 @@ for i = 1:num_experiments
         '-', 'LineWidth', 2.7, 'Color', '[0.00 0.50 0.00]', 'HandleVisibility', 'off');    
 
     
-    % Plot experimental aborts: hollow blue square
+    % Plot experimental aborts
     plot(exp_data(i).t_abt12, exp_data(i).abt12, ...
         'd', 'MarkerSize', 8, 'MarkerEdgeColor', '[0 0.25 0.90]', 'MarkerFaceColor', 'none', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Aborts (Mg: 20 mM, NTP: 4 mM each)');
@@ -266,8 +266,6 @@ for i = 1:num_experiments
 
     xlabel('Time (h)');
     ylabel('Concentration (mM)');
-    %title(sprintf('Exp %d: RNA & PPi', i));
-    %ylim([0 50]);
 
     legend;
     lgd = legend('Location', 'best');
@@ -348,10 +346,10 @@ function dCdt = transcription_population_model_12mer(t, C, k_on, k_off, k_i, k_a
     % Solve using lookup table
     solution = F_interp(C_Mg_total, C_NTP_total, C_PPi_total, C_H_total);    
 
-    C_MgATP = solution(2) * C_ATP_total / C_NTP_total; % mM Example assumed constant (modify as needed)
-    C_MgUTP = solution(2) * C_UTP_total / C_NTP_total; % mM Example assumed constant (modify as needed)
-    C_MgCTP = solution(2) * C_CTP_total / C_NTP_total; % mM Example assumed constant (modify as needed)
-    C_MgGTP = solution(2) * C_GTP_total / C_NTP_total ;% mM Example assumed constant (modify as needed)
+    C_MgATP = solution(2) * C_ATP_total / C_NTP_total; % mM
+    C_MgUTP = solution(2) * C_UTP_total / C_NTP_total; % mM
+    C_MgCTP = solution(2) * C_CTP_total / C_NTP_total; % mM
+    C_MgGTP = solution(2) * C_GTP_total / C_NTP_total ;% mM
     C_MgPPi = solution(5);
     C_Mg = solution(1);
     C_Mg2PPi = solution(6);
