@@ -1,7 +1,7 @@
 # Population-Based-IVT-Model-Example-MATLAB-Implementation
 
 This repository provides a representative MATLAB implementation of the population-based mechanistic in vitro transcription (IVT) process model described in:
-**Mendis, P. and Kis, Z. "A Population-Based Mechanistic Process Model of In Vitro Transcription with Explicit Tracking of Intermediate Transcription Complexes". Biotechnology and Bioengineering. DOI: 10.1002/bit.70460.**
+**Mendis, P. and Kis, Z. (2026). "A Population-Based Mechanistic Process Model of In Vitro Transcription with Explicit Tracking of Intermediate Transcription Complexes". Biotechnology and Bioengineering. DOI: 10.1002/bit.70460.**
 
 The example corresponds to Case Study II of the manuscript, based on experimental data for a 12-mer RNA construct reported by Young et al. (1997).
 
