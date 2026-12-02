@@ -11,7 +11,7 @@ C_UTP_total_init = [4, 6, 6]; % mM
 C_CTP_total_init = [4, 6, 6]; % mM
 C_GTP_total_init = [4, 6, 6]; % mM
 C_Mg_total_init = [20, 20, 30]; % mM
-C_H_total_init = [15.4812, 15.5104, 15.4825]; % mM (calculated)
+C_H_total_init = [13.356, 13.3793, 13.3571]; % mM (calculated for pH 8.1)
 
 % experimental data from literature
 t_rna12 = [3.72;
@@ -148,7 +148,7 @@ end
 
 %optimal parameter values in the following order:
 % [k_i, ke, k_a, K_1, K_2, k_on, k_off]
-best_params = [4.756 8.945 7.855 0.3601 -0.1672 7.477 2.046];
+best_params = [4.760 8.947 7.855 0.3601 -0.1672 7.477 2.046];
 
 % ---------- PLOTTING RESULTS ----------
 
@@ -156,8 +156,8 @@ best_params = [4.756 8.945 7.855 0.3601 -0.1672 7.477 2.046];
 
 figure;
 for i = 1:num_experiments
-
-    tspan = linspace(0,16200/3600,100);
+    % Solve ODE with estimated parameters
+    tspan = linspace(0,16200/3600,100); % All unique time points
     [t_model_12, C_model_12] = solve_transcription_population_model_12mer(best_params, ...
         C_T7RNAP_init(1), C_DNAP_init(1), C_ATP_total_init(1), ...
         C_UTP_total_init(1), C_CTP_total_init(1), C_GTP_total_init(1), ...
@@ -173,7 +173,7 @@ for i = 1:num_experiments
         C_UTP_total_init(3), C_CTP_total_init(3), C_GTP_total_init(3), ...
         C_Mg_total_init(3), C_H_total_init(3), tspan, F_interp);
 
-    % Extract model predictions for runoff RNA and aborts
+    % Extract model predictions for RNA and PPi
     RNA_model_12 = C_model_12(:, 16) + C_model_12(:, 15);
     abt_model_12 = C_model_12(:, 17);
 
@@ -211,13 +211,13 @@ for i = 1:num_experiments
     % nAAD (%)
     nAAD_J1 = 100*mean(abs(RNA_model_interp_all - RNA_exp_all) / max(RNA_exp_all));
 
-    fprintf('Overall J1 nAAD = %.2f %%\n', nAAD_J1);
+    fprintf('Overall Y1 nAAD = %.2f %%\n', nAAD_J1);
 
-    % Combined runoff RNA and abort comparison
+    % Combined RNA and PPi comparison
     subplot(1, num_experiments, i)
     hold on;
 
-    % Plot experimental runoff RNA
+    % Plot experimental RNA: blue filled diamond
     plot(exp_data(i).t_RNA12, exp_data(i).RNA12, ...
         's', 'MarkerSize', 8, 'MarkerFaceColor', 'none', 'MarkerEdgeColor', '[0 0.25 0.90]', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Runoff RNA (Mg: 20 mM, NTP: 4 mM each)');
@@ -230,7 +230,7 @@ for i = 1:num_experiments
         's', 'MarkerSize', 8, 'MarkerFaceColor', 'none', 'MarkerEdgeColor', '[0.00 0.50 0.00]', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Runoff RNA (Mg: 30 mM, NTP: 6 mM each)');
     
-    % Plot model runoff RNA
+    % Plot model RNA: solid orange line
     plot(t_model_12, RNA_model_12, ...
         '-', 'LineWidth', 2.7, 'Color', '[0 0.25 0.90]', 'HandleVisibility', 'off');
 
@@ -239,8 +239,9 @@ for i = 1:num_experiments
 
     plot(t_model_12_30, RNA_model_12_30, ...
         '-', 'LineWidth', 2.7, 'Color', '[0.00 0.50 0.00]', 'HandleVisibility', 'off');    
+
     
-    % Plot experimental aborts
+    % Plot experimental aborts: hollow blue square
     plot(exp_data(i).t_abt12, exp_data(i).abt12, ...
         'd', 'MarkerSize', 8, 'MarkerEdgeColor', '[0 0.25 0.90]', 'MarkerFaceColor', 'none', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Aborts (Mg: 20 mM, NTP: 4 mM each)');
@@ -253,7 +254,7 @@ for i = 1:num_experiments
         'd', 'MarkerSize', 8, 'MarkerEdgeColor', '[0.00 0.50 0.00]', 'MarkerFaceColor', 'none', 'LineStyle', 'none', 'LineWidth', 1.4, ...
         'DisplayName', 'Aborts (Mg: 30 mM, NTP: 6 mM each)');   
 
-    % Plot model aborts
+    % Plot model aborts: dashed orange line
     plot(t_model_12, abt_model_12, ...
         '--', 'LineWidth', 2.7, 'Color', '[0 0.25 0.90]', 'HandleVisibility', 'off'); 
 
@@ -265,6 +266,8 @@ for i = 1:num_experiments
 
     xlabel('Time (h)');
     ylabel('Concentration (mM)');
+    %title(sprintf('Exp %d: RNA & PPi', i));
+    %ylim([0 50]);
 
     legend;
     lgd = legend('Location', 'best');
@@ -345,10 +348,10 @@ function dCdt = transcription_population_model_12mer(t, C, k_on, k_off, k_i, k_a
     % Solve using lookup table
     solution = F_interp(C_Mg_total, C_NTP_total, C_PPi_total, C_H_total);    
 
-    C_MgATP = solution(2) * C_ATP_total / C_NTP_total; % mM
-    C_MgUTP = solution(2) * C_UTP_total / C_NTP_total; % mM
-    C_MgCTP = solution(2) * C_CTP_total / C_NTP_total; % mM
-    C_MgGTP = solution(2) * C_GTP_total / C_NTP_total ;% mM
+    C_MgATP = solution(2) * C_ATP_total / C_NTP_total; % mM Example assumed constant (modify as needed)
+    C_MgUTP = solution(2) * C_UTP_total / C_NTP_total; % mM Example assumed constant (modify as needed)
+    C_MgCTP = solution(2) * C_CTP_total / C_NTP_total; % mM Example assumed constant (modify as needed)
+    C_MgGTP = solution(2) * C_GTP_total / C_NTP_total ;% mM Example assumed constant (modify as needed)
     C_MgPPi = solution(5);
     C_Mg = solution(1);
     C_Mg2PPi = solution(6);
