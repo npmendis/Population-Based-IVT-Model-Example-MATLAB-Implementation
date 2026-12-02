@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated article."
+type: software
+title: "Population-Based IVT Model: Example MATLAB Implementation (Case Study II, 12-mer RNA)"
+version: "1.0.0"
+abstract: "Representative MATLAB implementation of a population-based mechanistic process model of in vitro transcription (IVT) that tracks intermediate transcription complexes. The example simulates Case Study II of the associated article (12-mer RNA construct; experimental data digitised from Young et al., 1997)."
+authors:
+  - family-names: Mendis
+    given-names: Pramuditha
+    orcid: "https://orcid.org/0000-0003-1789-7355"
+    affiliation: "School of Chemical, Materials and Biological Engineering, University of Sheffield, Sheffield, UK"
+  - family-names: Kis
+    given-names: Zoltán
+    orcid: "https://orcid.org/0000-0002-6598-8369"
+    email: z.kis@sheffield.ac.uk
+    affiliation: "School of Chemical, Materials and Biological Engineering, University of Sheffield, Sheffield, UK; Department of Chemical Engineering, Imperial College London, London, UK"
+repository-code: "https://github.com/npmendis/Population-Based-IVT-Model-Example-MATLAB-Implementation"
+license-url: "https://github.com/npmendis/Population-Based-IVT-Model-Example-MATLAB-Implementation/blob/main/LICENSE"
+keywords:
+  - in vitro transcription
+  - mRNA manufacturing
+  - mechanistic model
+  - population-based modelling
+  - abortive transcripts
+  - T7 RNA polymerase
+  - MATLAB
+preferred-citation:
+  type: article
+  title: "A Population-Based Mechanistic Process Model of In Vitro Transcription With Explicit Tracking of Intermediate Transcription Complexes"
+  authors:
+    - family-names: Mendis
+      given-names: Pramuditha
+    - family-names: Kis
+      given-names: Zoltán
+  journal: "Biotechnology and Bioengineering"
+  year: 2026
+  doi: "10.1002/bit.70460"
